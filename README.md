@@ -27,6 +27,7 @@ npm run preview  # shows what is in dist/
 | Screenshots and pictures | `src/assets/` |
 | The film, fonts and icons | `public/` |
 | The player of the film | `src/components/Film.astro`, `src/scripts/film.ts` |
+| The loading screen | `src/components/Load.astro`, `src/scripts/load.ts`, and `src/scripts/load-gate.js`, which decides when it is shown |
 
 **The site says "Coming soon.." and offers no download.** When Clipment is in the Microsoft Store, set `STORE_LIVE` to `true` in `src/site.ts`: the download buttons appear, and they lead to the Store.
 

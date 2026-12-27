@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Foot from '../components/Foot.astro';
 import Head from '../components/Head.astro';
+import Load from '../components/Load.astro';
 import { home, page, text, type Lang } from '../text';
 interface Props { lang: Lang; title: string; description: string; at?: 'home' | 'terms' | 'privacy' | 'lost' }
 const { lang, title, description, at = 'home' } = Astro.props;
@@ -50,6 +51,7 @@ const facts = {
     {at === 'home' && <script is:inline type="application/ld+json" set:html={JSON.stringify(facts)} />}
   </head>
   <body>
+    {at === 'home' && <Load />}
     <a class="skip" href="#content">{t.nav.skip}</a>
     <Head lang={lang} at={at} />
     <main id="content" tabindex="-1"><slot /></main>
