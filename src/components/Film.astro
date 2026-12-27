@@ -1,15 +1,41 @@
 ---
 import { Image } from 'astro:assets';
 import poster from '../assets/film.png';
+import { LENGTH } from '../scripts/film-wave';
 import { text, type Lang } from '../text';
+import Logo from './Logo.astro';
 interface Props { lang: Lang }
 const f = text[Astro.props.lang].film;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 ---
-<section id="film" class="film" data-film aria-labelledby="film-title">
+<section id="film" class="film" aria-labelledby="film-title">
   <div class="text"><h2 id="film-title">{f.title}</h2><p>{f.note}</p></div>
-  <div class="reel">
-    <video preload="none" playsinline aria-label={f.label} src="/video/clipment-film.mp4"></video>
-    <Image src={poster} alt="" widths={[750, 1200, 1920]} sizes="100vw" />
-    <button type="button" aria-label={f.play}><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5 18 10 4 18.5z"></path></svg></span></button>
+  <div class="player" role="group" aria-label={f.label} data-film data-text={JSON.stringify(f.say)}>
+    <div class="reel">
+      <video preload="none" playsinline aria-label={f.label} src="/video/clipment-film-60.mp4"></video>
+      <Image src={poster} alt="" widths={[750, 1200, 1920]} sizes="100vw" />
+      <button class="start" type="button" aria-label={f.play}><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5 18 10 4 18.5z"></path></svg></span></button>
+      <p class="fault" role="status"><span>{f.fault}</span></p>
+      <span class="mark"><Logo /></span>
+    </div>
+    <div class="bar">
+      <button class="key" type="button" data-key aria-label={f.say.play}><span><i></i><i></i></span></button>
+      <div class="strip" dir="ltr">
+        <canvas aria-hidden="true"></canvas>
+        <input type="range" min="0" max={LENGTH} step="1" value="0" aria-label={f.place} />
+        <div class="peek" aria-hidden="true" data-own><i></i><b>0:00</b></div>
+      </div>
+      <p class="time" dir="ltr"><b data-own>0:00</b> / {clock(LENGTH)}</p>
+      <div class="sound">
+        <button type="button" data-mute aria-pressed="false" aria-label={f.mute}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.7 7.7 0 0 1 0 10.8"></path><path class="x" d="m16 9.5 5 5m0-5-5 5"></path></svg>
+        </button>
+        <input type="range" min="0" max="100" value="100" style="--v:100%" aria-label={f.volume} />
+      </div>
+      <button class="wide" type="button" data-wide aria-label={f.say.wide}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="out" d="M13.5 4H20v6.5M20 4l-6.5 6.5M10.5 20H4v-6.5M4 20l6.5-6.5"></path><path class="in" d="M20 10.5h-6.5V4M13.5 10.5 20 4M4 13.5h6.5V20M10.5 13.5 4 20"></path></svg>
+      </button>
+    </div>
   </div>
 </section>
+<script>import '../scripts/film';</script>

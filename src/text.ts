@@ -62,7 +62,10 @@ const en = {
     altEn: 'The Live page of Clipment in English.',
     altAr: 'The same page in Arabic, laid out from right to left.',
   },
-  film: { title: 'All of it in 93 seconds.', play: 'Play the film', note: 'With sound', label: 'The Clipment film' },
+  film: { title: 'All of it in 93 seconds.', play: 'Play the film', note: 'With sound', label: 'The Clipment film',
+    place: 'Position in the film', mute: 'Mute', volume: 'Volume of the film', fault: 'The film did not load. Check your connection, then press play again.',
+    say: { play: 'Play', pause: 'Pause', again: 'Play again', at: '{a} of {b}', wide: 'Full screen', small: 'Leave full screen' },
+  },
   facts: {
     title: 'What you get',
     rows: [
@@ -164,7 +167,10 @@ const ar: typeof en = {
     altEn: 'الصفحة المباشرة في Clipment بالإنجليزية.',
     altAr: 'الصفحة المباشرة في Clipment بالعربية، من اليمين إلى اليسار.',
   },
-  film: { title: 'كل شي في 93 ثانية.', play: 'شغّل الفيلم', note: 'مع الصوت', label: 'فيلم Clipment' },
+  film: { title: 'كل شي في 93 ثانية.', play: 'شغّل الفيلم', note: 'مع الصوت', label: 'فيلم Clipment',
+    place: 'مكانك في الفيلم', mute: 'اكتم الصوت', volume: 'صوت الفيلم', fault: 'ما تحمّل الفيلم. تأكد من اتصالك، وبعدها اضغط تشغيل مرة ثانية.',
+    say: { play: 'شغّل', pause: 'وقّف', again: 'شغّله من جديد', at: '{a} من {b}', wide: 'ملء الشاشة', small: 'اطلع من ملء الشاشة' },
+  },
   facts: {
     title: 'كل شي تحتاجه في مكان واحد.',
     rows: [

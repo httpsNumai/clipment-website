@@ -26,10 +26,13 @@ npm run preview  # shows what is in dist/
 | The game, the tape, the mixer and the change of language | `src/scripts/` |
 | Screenshots and pictures | `src/assets/` |
 | The film, fonts and icons | `public/` |
+| The player of the film | `src/components/Film.astro`, `src/scripts/film.ts` |
 
 **The site says "Coming soon.." and offers no download.** When Clipment is in the Microsoft Store, set `STORE_LIVE` to `true` in `src/site.ts`: the download buttons appear, and they lead to the Store.
 
 **When you change the terms or the privacy policy:** change both languages, and the date in `src/text.ts` (`legal.updated`).
+
+**When you change the film:** give the file a new name, because browsers keep the old one for a week. Its player also needs the new length and sound curve (`src/scripts/film-wave.ts`) and the sheet of small pictures, one for every 1.5 seconds (`public/video/clipment-film-sheet.webp`).
 
 ## Publishing
 
