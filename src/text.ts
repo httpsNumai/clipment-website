@@ -85,7 +85,7 @@ const en = {
     rows: [
       ['Will my game run slower?', 'Graphics cards have a separate part that only makes video, and that is the one Clipment uses. Turn instant replay off and nothing is recorded at all.'],
       ['Does it work with every game?', 'It films your display the way Windows shows it and adds nothing to the game itself, so it does not need to know the game. That includes games in full screen.'],
-      ['What does my PC need?', 'Windows 10 (version 2004) or newer. Clipment was built and tested on an AMD card. NVIDIA and Intel cards go through the same part of Windows. Without a suitable card the processor can do the work.'],
+      ['What does my PC need?', 'Windows 10 (version 2004) or newer. Clipment is tested on NVIDIA and AMD graphics cards. Intel cards go through the same part of Windows. Without a suitable card, the processor can do the work.'],
       ['Can I change the shortcuts?', 'Yes, both of them: Settings, then Replay.'],
       ['Where are my clips?', 'In Videos\\Clipment, one folder for each game, until you choose another place.'],
     ],
@@ -187,7 +187,7 @@ const ar: typeof en = {
     rows: [
       ['بيثقّل لعبتي؟', 'في كرت الشاشة جزء منفصل شغلته الفيديو بس، وهذا اللي يستخدمه Clipment. ولعبتك تبقى بكامل قوتها. وإذا أوقفت الإعادة الفورية ما يسجّل شي أبدًا.'],
       ['يشتغل مع كل الألعاب؟', 'يصوّر شاشتك زي ما يعرضها ويندوز وما يضيف أي شي على اللعبة نفسها، فما يفرق معه أي لعبة تلعب. وحتى لو كانت ملء الشاشة.'],
-      ['وش يحتاج جهازي؟', 'ويندوز 10 (إصدار 2004) أو أحدث. البرنامج انبنى وتجرّب على كرت AMD. وكروت NVIDIA وIntel تشتغل من نفس الطريق في ويندوز. وإذا ما عندك كرت مناسب، المعالج يقدر يسوي الشغل.'],
+      ['وش يحتاج جهازي؟', 'ويندوز 10 (إصدار 2004) أو أحدث. البرنامج مجرَّب على كروت NVIDIA وAMD. وكروت Intel تشتغل من نفس الطريق في ويندوز. وإذا ما عندك كرت مناسب، المعالج يقدر يسوي الشغل.'],
       ['أقدر أغيّر الاختصارات؟', 'إيه، الاثنين: من الإعدادات، ثم الإعادة.'],
       ['وين ألقى مقاطعي؟', 'في مجلد Videos\\Clipment، ولكل لعبة مجلد، إلا إذا اخترت مكان ثاني.'],
     ],
