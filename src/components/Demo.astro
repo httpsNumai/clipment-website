@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import neon from '../assets/drive.png';
+import Get from './Get.astro';
+import Slashes from './Slashes.astro';
+import { text, type Lang } from '../text';
+interface Props { lang: Lang }
+const t = text[Astro.props.lang], h = t.hero;
+---
+<section class="demo" data-demo data-mode="live" data-text={JSON.stringify({ ...h, title: undefined, text: undefined })} aria-labelledby="title">
+  <div class="first">
+    <div class="words">
+      <h1 id="title">{h.title.map((l) => <span>{l} </span>)}</h1>
+      <p>{h.text}</p>
+      <div class="go"><Get lang={Astro.props.lang} /></div>
+    </div>
+    <div class="stage" data-stage>
+      <Image src={neon} alt="" widths={[640, 1024, 1600]} sizes="(min-width: 900px) 65vw, 100vw" loading="eager" fetchpriority="high" />
+      <canvas data-picture role="img" aria-label={h.stage}></canvas>
+      <span class="flash" data-flash></span>
+      <b class="shout" data-shout data-own aria-hidden="true"></b>
+      <div class="tag">
+        <p><bdi>{h.game}</bdi><span data-what>{h.drive}</span></p>
+        <button type="button" data-pause aria-pressed="false" aria-label={h.pause}>
+          <svg class="off" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"></path></svg>
+          <svg class="on" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5 16 9 4 16.5z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <ul aria-hidden="true">{t.names.map((n) => <li>{n}</li>)}</ul>
+    <canvas data-tape role="img" aria-label={h.tape}></canvas>
+    <div class="keep">
+      <p><span data-small>{h.last}</span><b data-big>{h.seconds}</b></p>
+      <button class="key" type="button" data-save><span><Slashes /><span><b data-label>{h.save}</b><kbd dir="ltr">Alt+F10</kbd></span></span></button>
+    </div>
+  </div>
+  <div class="shelf" data-shelf>
+    <div>
+      <div class="in">
+        <div><h2>{h.shelf}</h2><p>{h.shelfText}</p></div>
+        <ul data-list data-own></ul>
+      </div>
+    </div>
+  </div>
+  <p class="unseen" aria-live="polite" data-say data-own></p>
+</section>
+<script>import '../scripts/demo';</script>

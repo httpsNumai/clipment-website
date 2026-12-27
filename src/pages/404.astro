@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { home, text } from '../text';
+const t = text.en;
+---
+<Base lang="en" at="lost" title={`${t.lost.title} | Clipment`} description={t.lost.text}>
+  <div class="lost">
+    <h1>{t.lost.title}</h1>
+    <p>{t.lost.text}</p>
+    <a class="key" href={home('en')}><span>{t.lost.back}</span></a>
+  </div>
+</Base>

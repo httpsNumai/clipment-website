@@ -1,0 +1,25 @@
+---
+import Get from './Get.astro';
+import { page, text, type Lang } from '../text';
+interface Props { lang: Lang }
+const { lang } = Astro.props, t = text[lang];
+---
+<section class="facts" aria-labelledby="facts-title">
+  <h2 id="facts-title">{t.facts.title}</h2>
+  <dl>{t.facts.rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+</section>
+<section class="own" aria-labelledby="own-title">
+  <h2 id="own-title">{t.own.title}</h2>
+  <div>
+    <p class="lead">{t.own.text}</p>
+    <div class="links"><a href={page(lang, 'privacy')}>{t.own.policy}</a></div>
+  </div>
+</section>
+<section id="questions" class="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">{t.questions.title}</h2>
+  <div>{t.questions.rows.map(([q, a]) => <details><summary>{q}<i aria-hidden="true"></i></summary><p>{a}</p></details>)}</div>
+</section>
+<section class="end" aria-labelledby="end-title">
+  <h2 id="end-title">{t.end.title.map((l) => <span>{l} </span>)}</h2>
+  <div class="do"><Get lang={lang} dark /></div>
+</section>

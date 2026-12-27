@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+import Cut from '../components/Cut.astro';
+import Demo from '../components/Demo.astro';
+import Film from '../components/Film.astro';
+import Games from '../components/Games.astro';
+import Rest from '../components/Rest.astro';
+import Sounds from '../components/Sounds.astro';
+import Turn from '../components/Turn.astro';
+import { text, type Lang } from '../text';
+interface Props { lang: Lang }
+const { lang } = Astro.props, t = text[lang];
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <Demo lang={lang} />
+  <Sounds lang={lang} />
+  <Cut lang={lang} />
+  <Games lang={lang} />
+  <Turn lang={lang} />
+  <Film lang={lang} />
+  <Rest lang={lang} />
+</Base>
+<script>import '../scripts/small';</script>

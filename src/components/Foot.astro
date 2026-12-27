@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro';
+import { links } from '../site';
+import { home, page, text, type Lang } from '../text';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = text[lang];
+---
+<footer class="foot">
+  <a class="logo" href={home(lang)} aria-label="Clipment"><Logo /></a>
+  <nav aria-label={t.foot.label}>
+    <ul>
+      <li><a href={page(lang, 'terms')}>{t.foot.terms}</a></li>
+      <li><a href={page(lang, 'privacy')}>{t.foot.privacy}</a></li>
+      <li><a href={links.support}>{t.foot.support}</a></li>
+    </ul>
+  </nav>
+  <p class="made">{t.foot.made} {t.foot.demo} <bdi>© 2026 {t.foot.owner}</bdi></p>
+</footer>

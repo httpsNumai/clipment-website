@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import neon from '../assets/games/neon.png';
+import night from '../assets/games/night.png';
+import orbit from '../assets/games/orbit.png';
+import skyreach from '../assets/games/skyreach.png';
+import voxel from '../assets/games/voxel.png';
+import { text, type Lang } from '../text';
+interface Props { lang: Lang }
+const g = text[Astro.props.lang].games;
+const games = [['Skyreach', skyreach], ['Night Circuit', night], ['Orbit Nine', orbit], ['Voxel Isles', voxel], ['Neon Valley', neon]] as const;
+---
+<section class="games" aria-labelledby="games-title">
+  <ul>
+    {games.map(([name, src]) => (
+      <li>
+        <div class="pic"><Image src={src} alt="" widths={[640, 1100]} sizes="(min-width: 760px) 40vw, 62vw" /></div>
+        <p class="path" dir="ltr"><span>Clipment\</span><b>{name}</b></p>
+      </li>
+    ))}
+  </ul>
+  <div class="text"><h2 id="games-title">{g.title}</h2><p class="lead">{g.text}</p></div>
+</section>

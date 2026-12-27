@@ -1,0 +1,10 @@
+---
+// "Coming soon..", or the way to the Microsoft Store once Clipment is there.
+import Slashes from './Slashes.astro';
+import { STORE_LIVE, links } from '../site';
+import { text, type Lang } from '../text';
+interface Props { lang: Lang; dark?: boolean }
+const { lang, dark } = Astro.props, g = text[lang].get;
+---
+{STORE_LIVE ? <a class:list={['key', { dark }]} href={links.store}><span><Slashes />{g.long}</span></a> : <p class="soon">{g.soon}</p>}
+<small>{g.note}</small>

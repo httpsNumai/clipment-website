@@ -1,0 +1,29 @@
+---
+import { text, type Lang } from '../text';
+interface Props { lang: Lang }
+const t = text[Astro.props.lang], s = t.sounds;
+const start = [100, 100, 70, 85, 100];
+---
+<section id="sounds" class="sounds" data-mixer aria-labelledby="sounds-title">
+  <div class="top"><h2 id="sounds-title">{s.title}</h2><p class="lead">{s.text}</p></div>
+  <div class="mix">
+    <div>
+      {t.names.map((n, i) => (
+        <div class="ch" data-row>
+          <button type="button" aria-pressed="false" aria-label={s.mute.replace('{n}', n)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path class="w" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.7 7.7 0 0 1 0 10.8"></path><path class="x" d="m16 9.5 5 5m0-5-5 5"></path></svg>
+          </button>
+          <b aria-hidden="true">{n}</b>
+          <output aria-hidden="true" data-own>{start[i]}%</output>
+          <input type="range" min="0" max="100" value={start[i]} style={`--v:${start[i]}%`} aria-label={s.volume.replace('{n}', n)} />
+        </div>
+      ))}
+    </div>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="picks">
+    <button class="key dark" type="button" data-mix="only"><span>{s.only}</span></button>
+    <button class="key dark" type="button" data-mix="all"><span>{s.all}</span></button>
+  </div>
+</section>
+<script>import '../scripts/mixer';</script>

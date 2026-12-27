@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import arLive from '../assets/ar/live.png';
+import enLive from '../assets/en/live.png';
+import { text, type Lang } from '../text';
+interface Props { lang: Lang }
+const { lang } = Astro.props, t = text[lang].turn;
+const sizes = '(min-width: 1500px) 1500px, 100vw';
+---
+<section class="turn" data-turn={lang} aria-labelledby="turn-title">
+  <div class="text">
+    <h2 id="turn-title">{t.title}</h2>
+    <p class="lead">{t.text}</p>
+    <div class="picks" role="group" aria-label={t.pick}>
+      <button type="button" data-to="en" lang="en" aria-pressed={String(lang === 'en') as 'true' | 'false'}>English</button>
+      <button type="button" data-to="ar" lang="ar" aria-pressed={String(lang === 'ar') as 'true' | 'false'}>العربية</button>
+    </div>
+  </div>
+  <div class="shots">
+    <div data-shot="en" aria-hidden={String(lang !== 'en') as 'true' | 'false'}><Image src={enLive} alt={t.altEn} widths={[750, 1200, 1920]} sizes={sizes} /></div>
+    <div data-shot="ar" aria-hidden={String(lang !== 'ar') as 'true' | 'false'}><Image src={arLive} alt={t.altAr} widths={[750, 1200, 1920]} sizes={sizes} /></div>
+    <i></i>
+  </div>
+</section>
