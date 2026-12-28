@@ -76,7 +76,7 @@ function step() {
   sounds[i + 3] = level(3, s) * 0.7;
   sounds[i + 4] = Math.max(level(4, s) * 0.68, after(0.15, 0.9));
 }
-for (let i = 0; i < 13 * RATE; i++) step(); // the tape is not empty when somebody comes
+for (let i = 0; i < 20 * RATE && (i < 13 * RATE || !ball.still); i++) step(); // the tape is not empty when somebody comes
 
 // ---------- the tape
 function drawTape() {
@@ -176,7 +176,7 @@ const seen = () => { const r = stage.getBoundingClientRect(); return Math.min(r.
 key.addEventListener('click', save);
 addEventListener('keydown', (e) => {
   if (e.key === 'F10' && e.altKey && !e.repeat) { const r = root.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 80) return; e.preventDefault(); key.classList.add('down'); setTimeout(() => key.classList.remove('down'), 160); save(); return; }
-  if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || paused || !picture || !seen()) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || paused || away || !picture || !seen()) return;
   const el = e.target as HTMLElement, i = codes.get(e.code), enter = e.code === 'Enter', typing = ball.steps - lastHand < RATE * 2.5 && mode === 'live';
   if (el.closest?.('input, textarea, select, [contenteditable]') || (i === undefined && !enter)) return;
   // these keys do something else on a page, unless somebody is in the middle of a word
@@ -207,6 +207,11 @@ for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (
 function setPause(p: boolean) { paused = p; pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? t.play : t.pause); dirty = true; }
 pause.addEventListener('click', () => { setPause(!paused); if (mode === 'watch') live(); });
 
+// The loading screen (load.ts) uses the same ball. Until it lands here, nothing moves.
+let away = 'load' in document.documentElement.dataset;
+document.addEventListener('clipment:where', (e) => { if (!picture) return; const r = stage.getBoundingClientRect(), [x, y, s] = picture.spot(ball.row); (e as CustomEvent).detail.ball = [r.left + x, r.top + y, s]; });
+document.addEventListener('clipment:land', () => { if (!away) return; away = false; if (paused) return; root.dataset.landed = ''; setTimeout(() => { delete root.dataset.landed; }, 700); lastLetter = ball.steps; ball.land(); });
+
 // ---------- drawing
 const upright = matchMedia('(max-width: 640px) and (orientation: portrait)'); // the same rule as in Demo.astro
 let slow = 0, shrink = 1;
@@ -216,7 +221,8 @@ async function open() {
   await picture?.load(kind, kind === 'tall' ? stage.querySelector('source')!.srcset : still.src); size();
 }
 const fail = () => { picture = null; delete root.dataset.ready; };
-try { picture = new Picture(canvas); open().then(() => { root.dataset.ready = ''; }).catch(fail); } catch { fail(); }
+const start = () => { try { picture = new Picture(canvas); open().then(() => { root.dataset.ready = ''; }).catch(fail); } catch { fail(); } };
+if (away) requestAnimationFrame(() => setTimeout(start)); else start(); // the loading screen is on the screen first, this takes a moment
 upright.addEventListener('change', () => { open().catch(fail); });
 canvas.addEventListener('webglcontextlost', fail);
 new ResizeObserver(size).observe(stage);
@@ -227,7 +233,7 @@ setPause(paused); labels();
 whileSeen(root, (_, dt) => {
   since += dt;
   if (mode === 'closing' && since > 0.34) watch(clip!);
-  if (mode === 'live' && !paused) {
+  if (mode === 'live' && !paused && !away) {
     owed = Math.min(owed + dt * RATE, 8);
     while (owed >= 1) { step(); owed--; }
     const w = typed[typed.length - 1], rest = w ? ball.steps - w.done : 0;

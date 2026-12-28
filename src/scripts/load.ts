@@ -1,11 +1,14 @@
-// The loading screen. The two slashes of the brand open like a clip while the page loads, close on it like "Save clip", and the page is what is between them.
-// The first part is only CSS and starts with the first picture. This finishes it as soon as the page is ready.
+// The loading screen. The ball types the name of the program while the page loads. Then nothing is taken away: the orange wall folds
+// into the first screen, the name goes to its place in the header, and the ball comes down on the keyboard, where demo.ts plays on with it.
+// The typing is only CSS and starts with the first picture.
 import { G } from './tape';
 
 const html = document.documentElement, box = document.querySelector<HTMLElement>('.load');
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const once = (el: EventTarget, names: string[]) => new Promise<void>((r) => names.forEach((n) => el.addEventListener(n, () => r(), { once: true, passive: true })));
-const end = () => { box?.remove(); delete html.dataset.load; };
+// what lies behind the screen stays where it is, or the pieces would land beside their places
+const stay = (e: Event) => { if (e.cancelable) e.preventDefault(); }, moves = ['wheel', 'touchmove'];
+const end = () => { box?.remove(); delete html.dataset.load; moves.forEach((n) => removeEventListener(n, stay)); document.dispatchEvent(new Event('clipment:land')); };
 
 /** The keyboard on the first screen has drawn its first picture. */
 function drawn() {
@@ -18,46 +21,53 @@ function drawn() {
 const loaded = () => (document.readyState === 'complete' ? Promise.resolve() : once(window, ['load']));
 
 async function play(box: HTMLElement) {
-  const all = (s: string) => [...box.querySelectorAll<HTMLElement>(s)];
-  const left = all('.l'), right = all('.r'), room = all('.room')[0], word = all('.word')[0], slash = left.find((e) => e.matches('.slash'))!;
-  const at = () => Math.abs(new DOMMatrix(getComputedStyle(slash).transform).m41);
-  const x = (n: number) => `translateX(${n}px)`;
+  const get = (s: string) => box.querySelector<HTMLElement>(s)!, paint = get('.paint'), ball = get('.ball'), face = get('.face'), name = get('.letters');
+  const typing = box.getAnimations({ subtree: true }) as CSSAnimation[], beat = typing.find((a) => a.animationName === 'wait')!;
+  moves.forEach((n) => addEventListener(n, stay, { passive: false }));
 
   // whoever is in a hurry touches anything, and the rest goes three times as fast
   let rate = 1;
   const hurry = once(window, ['pointerdown', 'keydown', 'wheel', 'touchmove']).then(() => { rate = 3; box.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(rate)); });
-  const run = (e: Element, frames: Keyframe[], duration: number) => { const a = e.animate(frames, { duration, fill: 'forwards' }); a.playbackRate = rate; return a.finished; };
+  const run = (e: Element, frames: Keyframe[], o: KeyframeAnimationOptions) => { const a = e.animate(frames, { duration: 760, fill: 'both', ...o }); a.playbackRate = rate; return a.finished; };
 
-  // without the keyboard (no WebGL, or a link to a place further down) the page itself is enough
-  const ready = Promise.all([document.fonts.ready, Promise.race([drawn(), loaded().then(() => wait(500))])]);
-  const since = Number(slash.getAnimations()[0]?.currentTime ?? 0);
-  await Promise.race([Promise.all([ready, wait(Math.max(0, 450 - since))]), hurry, wait(5000)]);
+  // without the keyboard (no WebGL, or a very slow connection) the page itself is enough
+  await Promise.race([Promise.all([document.fonts.ready, Promise.race([drawn(), loaded().then(() => wait(900))])]), hurry, wait(3500)]);
   if (document.hidden || getComputedStyle(box).visibility === 'hidden') return;
   box.style.animation = 'none'; // the way out for a page without this script
 
-  // open to the end, hold the name for a moment, and close
-  const size = slash.offsetHeight, wide = slash.offsetWidth, open = box.querySelector<HTMLElement>('.kept')!.offsetWidth / 2, from = at();
-  const way = (s: number) => [{ transform: x(s * from), offset: 0, easing: 'cubic-bezier(.2,.4,.2,1)' }, { transform: x(s * open), offset: 0.5, easing: 'linear' }, { transform: x(s * open), offset: 0.74, easing: 'cubic-bezier(.7,0,.85,.5)' }, { transform: x(s * closed(size)), offset: 1 }];
-  await Promise.all([...left.map((e) => run(e, way(-1), 900)), ...right.map((e) => run(e, way(1), 900)), run(word, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.95 }, { opacity: 0, offset: 0.995 }, { opacity: 0, offset: 1 }], 900)]);
+  // where everything goes
+  const W = box.clientWidth, H = innerHeight, stage = document.querySelector<HTMLElement>('.stage'), still = stage?.querySelector('img'), s = stage?.getBoundingClientRect(), rtl = html.dir === 'rtl';
+  const here = !!s && s.top < H * 0.85 && s.bottom > H * 0.2, cut = here && matchMedia('(min-width: 900px)').matches ? s.height * G : 0, far = H * G;
+  const shape = (p: number[][]) => ({ clipPath: `polygon(${p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(', ')})` });
+  const from = rtl ? [[0, 0], [W + far, 0], [W, H * 1.2], [0, H * 1.2]] : [[0, 0], [W, 0], [W, H * 1.2], [-far, H * 1.2]];
+  const to = here ? (rtl ? [[s.left, s.top], [s.right, s.top], [s.right - cut, s.bottom], [s.left, s.bottom]] : [[s.left + cut, s.top], [s.right, s.top], [s.right, s.bottom], [s.left, s.bottom]])
+    : rtl ? [[-far, 0], [0, 0], [-far, H * 1.2], [-far, H * 1.2]] : [[W + far, 0], [W + far, 0], [W + far, H * 1.2], [W, H * 1.2]];
+  const spot: { ball?: number[] } = {}; if (here) document.dispatchEvent(new CustomEvent('clipment:where', { detail: spot }));
+  const q = still?.getBoundingClientRect(), keys = here && still?.naturalWidth && q ? new Image() : null;
+  if (keys) {
+    keys.src = still!.currentSrc; keys.alt = ''; Object.assign(keys.style, { left: `${q!.left}px`, top: `${q!.top}px`, width: `${q!.width}px`, height: `${q!.height}px`, transform: `translateY(${H - q!.top}px)` });
+    paint.append(keys); await Promise.race([keys.decode().catch(() => {}), wait(300)]);
+  }
 
-  // the mark grows until the page fits between its slashes
-  const W = box.clientWidth, H = box.clientHeight, tall = Math.max(H * 1.12, size * 1.2), far = W / 2 + (G * H) / 2 + 12, N = 36;
-  const frames = Array.from({ length: N + 1 }, (_, i) => {
-    const u = i / N, grow = 1 - Math.pow(1 - Math.min(1, u / 0.62), 2.6), part = Math.max(0, (u - 0.1) / 0.9), q = part * part * (3 - 2 * part);
-    const h = size * Math.pow(tall / size, grow), gap = GAP * h + (far - GAP * tall) * q, w = wide * (h / size) * (1 - 0.5 * q);
-    return { h, gap, w, x: gap + w / 2 };
-  });
-  const polygon = (f: (typeof frames)[number]) => {
-    const g = f.gap + f.w * 0.4, t = f.h / 2, l = G * t, X = W / 2, Y = H / 2, p = (a: number, b: number) => `${a.toFixed(1)}px ${b.toFixed(1)}px`;
-    return `polygon(evenodd, 0 0, ${W}px 0, ${W}px ${H}px, 0 ${H}px, 0 0, ${p(X - g + l, Y - t)}, ${p(X + g + l, Y - t)}, ${p(X + g - l, Y + t)}, ${p(X - g - l, Y + t)}, ${p(X - g + l, Y - t)})`;
-  };
+  // the ball leaves when it touches the last letter
+  const { delay, duration } = beat.effect!.getComputedTiming() as { delay: number; duration: number }, now = Number(beat.currentTime), go = delay + Math.max(0, Math.ceil((now - delay) / (duration * 2))) * duration * 2;
+  while (Number(beat.currentTime) < go) await new Promise(requestAnimationFrame);
+
+  const b = face.getBoundingClientRect(), size = ball.offsetWidth, base = ball.offsetParent!.getBoundingClientRect(), x0 = b.left + b.width / 2 - base.left, y0 = parseFloat(getComputedStyle(ball).top);
+  const [x1, y1, r1] = spot.ball ? [spot.ball[0] - base.left, spot.ball[1] - base.top, spot.ball[2]] : [x0 + (rtl ? -1 : 1) * W * 0.12, H * 1.15 - base.top, size / 2];
+  const lift = Math.max(H * 0.16, y0 - y1 + H * 0.12), N = 32, mark = face.querySelector('svg')!;
+  const a = name.getBoundingClientRect(), c = document.querySelector('.head .logo svg')!.getBoundingClientRect();
+  typing.forEach((m) => { const e = (m.effect as KeyframeEffect).target as HTMLElement; if (ball.contains(e)) e.style.animation = 'none'; });
+  const fly = Array.from({ length: N + 1 }, (_, i) => { const u = i / N, k = 1 + ((r1 * 2) / size - 1) * u; return { transform: `translate(${(x0 + (x1 - x0) * u).toFixed(2)}px, ${((y1 - y0) * u - lift * 4 * u * (1 - u)).toFixed(2)}px) scale(${k.toFixed(4)})` }; });
+  box.dataset.go = '';
   await Promise.all([
-    run(room, frames.map((f) => ({ clipPath: polygon(f) })), 780),
-    ...all('.slash').map((e) => run(e, frames.map((f) => ({ transform: `${x((e.matches('.l') ? -1 : 1) * f.x)} scale(${f.w / wide}, ${f.h / size})` })), 780)),
+    run(ball, fly, {}), run(mark, [{ transform: 'none' }, { transform: `rotate(${rtl ? -1 : 1}turn)` }], {}),
+    run(paint, [shape(from), shape(to)], { easing: 'cubic-bezier(.66,0,.16,1)' }),
+    // the name is there before the wall uncovers the headline
+    run(name, [{ transform: 'none' }, { transform: `translate(${c.left - a.left}px, ${c.top - a.top}px) scale(${c.width / a.width})` }], { duration: 470, easing: 'cubic-bezier(.45,0,.1,1)' }),
+    keys && run(keys, [{ transform: `translateY(${H - q!.top}px)` }, { transform: 'none' }], { duration: 600, delay: 60, easing: 'cubic-bezier(.16,1,.3,1)' }),
   ]);
 }
-const GAP = G / 4; // half of the gap in the mark, for a mark that is 1 high
-const closed = (size: number) => (GAP + G / 2) * size;
 
 if (box && 'load' in html.dataset) play(box).catch(() => {}).finally(end);
 else end();

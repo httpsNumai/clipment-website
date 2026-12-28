@@ -352,31 +352,39 @@ summary:hover { color: var(--signal); }
 [data-sweep='en']::view-transition-new(root) { clip-path: polygon(-400vw 0, calc(var(--e) + var(--s)) 0, var(--e) 100%, -400vw 100%); }
 [data-sweep='en']::view-transition-old(root) { clip-path: polygon(calc(var(--e) + var(--t)) 100%, calc(var(--e) + var(--t) + var(--s)) 0, calc(var(--e) + 1.5 * var(--t) + var(--s)) 0, calc(var(--e) + 1.5 * var(--t)) 100%, calc(var(--e) + 2.5 * var(--t)) 100%, calc(var(--e) + 2.5 * var(--t) + var(--s)) 0, 400vw 0, 400vw 100%); }
 
-/* Loading: the mark opens on the tape. Everything in .lean is upright and leans together. load.ts finishes what starts here. */
+/* Loading: the ball types the name on the wall of the first screen, 115 ms for each letter. load.ts turns all of it into the page.
+   1em is the height of the letters, and 0.01em is one unit of the logo. Every piece has one movement only, so that it goes on while the page is busy. */
 .load { display: none; }
-[data-load] .load {
-  display: block; position: fixed; inset: 0; height: 100lvh; z-index: 60; overflow: hidden; contain: strict; animation: gone 1ms 9s forwards;
-  --S: clamp(84px, min(15vw, 28svh), 230px); --word: min(2.9 * var(--S), 100vw - 2.3 * var(--S)); --thick: calc(var(--S) * var(--g));
-  --shut: calc(var(--S) * 0.4635255); /* the mark of the logo */
-  --open: calc(var(--word) * 0.5416 + var(--S) * 0.4);
-}
-.room { position: absolute; inset: 0; background: var(--ink); }
-.lean { position: absolute; inset-inline: 0; top: calc(50% - var(--S) / 2); height: var(--S); transform: skewX(-31.7175deg); }
-.lean > * { position: absolute; }
-.slash { left: calc(50% - var(--thick) / 2); width: var(--thick); height: 100%; background: var(--signal); }
-.kept { left: calc(50% - var(--open)); width: calc(2 * var(--open)); height: 100%; background: var(--kept); }
-.word { left: calc(50% - var(--word) / 2); top: 50%; width: var(--word); height: auto; aspect-ratio: 757 / 102; transform: translateY(-50%) skewX(31.7175deg); animation: come 200ms 180ms both; }
-.side { width: calc(55vw + 1.3 * var(--S)); height: 100%; overflow: hidden; background: var(--tape); }
-.side.l { right: 50%; }
-.side.r { left: 50%; }
-.side i { position: absolute; left: 0; width: calc(100% + 3.2 * var(--S)); height: 100%; background: var(--wave) 0 0 / calc(3.2 * var(--S)) 100% repeat-x; opacity: 0.26; animation: roll 5s linear infinite; }
-.load .l { transform: translateX(calc(-1 * var(--shut))); animation: apart-l 5s 150ms cubic-bezier(0.12, 0.6, 0.3, 1) both; }
-.load .r { transform: translateX(var(--shut)); animation: apart-r 5s 150ms cubic-bezier(0.12, 0.6, 0.3, 1) both; }
-@keyframes apart-l { from { transform: translateX(calc(-1 * var(--shut))); } to { transform: translateX(calc(-0.9 * var(--open))); } }
-@keyframes apart-r { from { transform: translateX(var(--shut)); } to { transform: translateX(calc(0.9 * var(--open))); } }
-@keyframes roll { to { transform: translateX(calc(-3.2 * var(--S))); } }
-@keyframes come { from { opacity: 0; } }
+[data-load] .load { display: block; position: fixed; inset: 0; height: 100lvh; z-index: 60; overflow: hidden; contain: strict; animation: gone 1ms 9s forwards; }
+[data-load] .head .logo { visibility: hidden; }
+.paint { position: absolute; inset: 0; background: var(--wall); }
+.paint img { position: absolute; max-width: none; object-fit: contain; object-position: 50% 100%; }
+.name { position: absolute; left: calc(50% - 6.342em); top: calc(50svh - 0.3em); font-size: calc(min(76vw, 1240px) / 7.57); --first: 300ms; --hop: 115ms; }
+.letters { position: relative; width: 10.1396em; height: 1.04448em; transform-origin: 0 0; }
+.letters > svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.letters > div { position: absolute; top: 0.02224em; height: 1em; animation: press 300ms calc(var(--first) + var(--k) * var(--hop)) cubic-bezier(0.2, 0.6, 0.3, 1); }
+.letters div svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: rgba(17, 17, 20, 0.2); }
+.letters div svg + svg { fill: #fff; opacity: 0; animation: lit 1ms calc(var(--first) + var(--k) * var(--hop)) forwards; }
+.load[data-go] .letters > svg { opacity: 1; }
+.load[data-go] .letters div svg:first-child { display: none; }
+.ball { position: absolute; left: 0; top: -0.36em; width: 0.76em; height: 0.76em; margin: -0.38em 0 0 -0.38em; animation: along calc(7 * var(--hop)) var(--first) linear both; }
+.ball div { width: 100%; height: 100%; }
+.ball > div { animation: fall 1065ms 40ms both; }
+.ball > div > div { animation: wait 190ms calc(var(--first) + 7 * var(--hop)) cubic-bezier(0.33, 0.67, 0.67, 1) infinite alternate; }
+.face { display: grid; place-items: center; background: 50% / 103.7%; clip-path: circle(50%); }
+.face svg { width: 70%; fill: var(--signal); animation: spin calc(var(--first) + 7 * var(--hop)) linear both; }
+@media (max-width: 640px) { .name { font-size: calc(88vw / 7.57); } }
+@keyframes lit { to { opacity: 1; } }
+@keyframes press { 26% { transform: translateY(0.13em); } }
+@keyframes along { 0% { transform: translateX(3.107em); } 14.286% { transform: translateX(3.877em); } 28.571% { transform: translateX(4.777em); } 42.857% { transform: translateX(5.417em); } 57.143% { transform: translateX(6.587em); } 71.429% { transform: translateX(7.697em); } 85.714% { transform: translateX(8.647em); } 100% { transform: translateX(9.657em); } }
+@keyframes fall { 0% { transform: translateY(-62svh); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); } 24.413% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 29.812% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 35.211% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 40.610% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 46.009% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 51.408% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 56.808% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 62.207% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 67.606% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 73.005% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 78.404% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 83.803% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 89.202% { transform: none; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); } 94.601% { transform: translateY(-0.6em); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); } 100% { transform: none; } }
+@keyframes wait { to { transform: translateY(-0.95em); } }
+@keyframes spin { from { transform: rotate(-1turn); } }
 @keyframes gone { from, to { visibility: hidden; } }
+/* what the loading screen did not have comes in when the ball lands */
+[data-landed] .tag { animation: rise 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+[data-landed] .wall { animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes rise { from { transform: translateY(100%); } }
 
 /* Patch notes: every version is a slab on the tape, and leads to what it changed */
 .patches { padding: clamp(48px, 7vw, 112px) 0 var(--air); }

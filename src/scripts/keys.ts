@@ -41,6 +41,9 @@ export class Ball {
   press(key: number) { this.held.add(key); this.hold[key] = 5; this.row[LIT + key] = 1; this.to(key); }
   release(key: number) { this.held.delete(key); }
   releaseAll() { this.held.clear(); }
+  /** It comes down from outside, on the key where it was. */
+  land() { const k = this.on; this.hold[k] = 4; this.row[LIT + k] = 1; this.jump(k, 0.27, (8 * 0.42) / (0.27 * 0.27)); this.hop = 1; }
+  get still() { return !this.fly && !this.queue.length && this.row[DOWN + this.on] === 0; }
   /** Sends the ball. t is the length of the jump in seconds. */
   to(key: number, t?: number) { this.queue.push({ key, t }); if (this.queue.length > 3) this.queue.shift(); }
   private next() {
@@ -129,9 +132,11 @@ void main() {
 }`;
 
 type Run = { p: WebGLProgram; u: (n: string) => WebGLUniformLocation | null };
+const DONE = 0x91b1; // COMPLETION_STATUS_KHR
 export class Picture {
   private g: WebGL2RenderingContext;
   private run: Record<'part' | 'shadow' | 'ball', Run>;
+  private made: Promise<void>;
   private sets = new Map<Kind, Promise<WebGLTexture[]>>();
   private tex: WebGLTexture[] = [];
   private view = VIEWS.wide;
@@ -142,11 +147,17 @@ export class Picture {
     const make = (f: string): Run => {
       const p = g.createProgram()!, seen = new Map<string, WebGLUniformLocation | null>();
       for (const [k, s] of [[g.VERTEX_SHADER, corner], [g.FRAGMENT_SHADER, f]] as const) { const h = g.createShader(k)!; g.shaderSource(h, s); g.compileShader(h); g.attachShader(p, h); }
-      g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p) ?? 'shader');
+      g.linkProgram(p);
       return { p, u: (n) => { if (!seen.has(n)) seen.set(n, g.getUniformLocation(p, n)); return seen.get(n)!; } };
     };
-    this.run = { part: make(picture), shadow: make(shadow), ball: make(ball) };
+    this.run = { part: make(picture), shadow: make(shadow), ball: make(ball) }; this.made = this.wait();
     g.bindVertexArray(g.createVertexArray()); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  }
+  /** The graphics card gets time to prepare the programs. Whoever asks for the result at once stops the whole page. */
+  private async wait() {
+    const g = this.g, all = Object.values(this.run).map((r) => r.p), later = g.getExtension('KHR_parallel_shader_compile');
+    while (later && !g.isContextLost() && !all.every((p) => g.getProgramParameter(p, DONE))) await new Promise((r) => setTimeout(r, 12));
+    for (const p of all) if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p) ?? 'shader');
   }
   private async read(src: string, small = true) {
     const g = this.g, im = new Image(); im.src = src; await im.decode();
@@ -158,7 +169,7 @@ export class Picture {
   /** Gets the photographs of a view. The first of them is on the page already. */
   async load(kind: Kind, still: string) {
     if (!this.sets.has(kind)) { const s = Promise.all([still, ...FILES[kind]].map((f, i) => this.read(f, i !== 2))); s.catch(() => this.sets.delete(kind)); this.sets.set(kind, s); }
-    this.tex = await this.sets.get(kind)!; this.view = VIEWS[kind];
+    const tex = await this.sets.get(kind)!; await this.made; this.tex = tex; this.view = VIEWS[kind];
   }
   /** Fits the photograph into a box, standing on its lower edge. k is the number of points for each pixel of the page. */
   size(w: number, h: number, k: number, box: { x: number; y: number; w: number; h: number }) {
@@ -172,6 +183,11 @@ export class Picture {
     const t = (0.6 - c.pos[1]) / d[1], px = c.pos[0] + d[0] * t, pz = c.pos[2] + d[2] * t; let best = -1, near = 0.16;
     KEYS.forEach((q, i) => { const e = Math.max(Math.abs(px - q.x) - q.w / 2, Math.abs(pz - q.z) - 0.5); if (e < near) { near = e; best = i; } });
     return best;
+  }
+  /** Where the ball is on the stage, and how large. */
+  spot(rows: Float32Array): V3 {
+    const { cam: c, crop } = this.view, [X, Y, z] = this.place, lens = (2 * c.tan) / c.h, d = [0, 1, 2].map((i) => rows[i] - c.pos[i]), dot = (a: V3) => a[0] * d[0] + a[1] * d[1] + a[2] * d[2], q = dot(c.fwd) * lens;
+    return [X + (dot(c.right) / q + c.w / 2 - crop[0]) * z, Y + (c.h / 2 - dot(c.up) / q - crop[1]) * z, (R / q) * z];
   }
   draw(rows: Float32Array, at = 0) {
     const g = this.g, v = this.view, W = this.canvas.width, H = this.canvas.height, k = this.place[3] ?? 1, X = this.place[0] * k, Y = this.place[1] * k, z = this.place[2] * k, [x0, y0, x1, y1] = v.crop, c = v.cam;

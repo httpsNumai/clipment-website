@@ -1,27 +1,25 @@
 ---
-// The loading screen: the mark on the tape. It is shown only when load-gate.js says so, and never without scripts.
+// The loading screen: the ball of the first screen types the name. load.ts turns it into the page. It is shown only when load-gate.js says so, and never without scripts.
+import orb from '../assets/keys/wide-ball.webp?inline';
 import Logo from '../assets/logo.svg?raw';
 import gate from '../scripts/load-gate.js?url';
-import { level } from '../scripts/tape';
-// the letters of the logo, without its mark
-const word = Logo.replace(/<title>.*?<\/title>/, '').replace(/<svg [^>]*>/, '<svg class="word" viewBox="255.732 1.224 757 102">');
-// a piece of sound that can be repeated: 64 lines, each 11 apart
-const bar = (i: number) => { const h = Math.round(8 + 176 * Math.pow(Math.min(1, Math.max(level(2, i / 16) * 0.8, level(1, i / 9 + 4), level(4, i / 8 + 9))), 1.25)); return `M${i * 11} ${(220 - h) / 2}h4.4v${h}h-4.4z`; };
-const wave = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='704' height='220' viewBox='0 0 704 220'><path fill='#f7f6f1' d='${Array.from({ length: 64 }, (_, i) => bar(i)).join('')}'/></svg>`)}")`;
+// The logo of the brand, taken apart into its mark and its letters, because these are pressed one after the other. The browser can move such pieces
+// even while the page is busy, and at this moment it is.
+const [mark, rest] = Logo.replace(/<title>.*?<\/title>/, '').split('<g transform="translate(254.508497 1.000000)" fill="#FFFFFF">');
+const found = [...rest.matchAll(/translate\(([\d.]+) [\d.]+\)"><path d="([^"]+)"/g)].map((m) => ({ x: Number(m[1]), d: m[2] }));
+const letters = found.map(({ x, d }, k) => ({ x, d, w: (found[k + 1]?.x ?? 758) - x }));
 ---
 <script is:inline src={gate}></script>
-<div class="load" style={`--wave:${wave}`} aria-hidden="true">
-  <div class="room">
-    <div class="lean">
-      <div class="kept"></div>
-      <Fragment set:html={word} />
-      <div class="side l"><i></i></div>
-      <div class="side r"><i></i></div>
+<div class="load" dir="ltr" aria-hidden="true">
+  <div class="paint"></div>
+  <div class="name">
+    <div class="letters">
+      <Fragment set:html={`${mark}</g></svg>`} />
+      {letters.map(({ x, d, w }, k) => (
+        <div style={`--k:${k};left:${(x + 255.7325) / 100}em;width:${w / 100}em`}><svg viewBox={`0 0 ${w} 100`}><path d={d}></path></svg><svg viewBox={`0 0 ${w} 100`}><path d={d}></path></svg></div>
+      ))}
     </div>
-  </div>
-  <div class="lean">
-    <div class="slash l"></div>
-    <div class="slash r"></div>
+    <div class="ball"><div><div><div class="face" style={`background-image:url(${orb})`}><svg viewBox="0 0 216.3 100"><path d="M61.8 0h61.8L61.8 100H0zM154.5 0h61.8l-61.8 100H92.7z"></path></svg></div></div></div></div>
   </div>
 </div>
 <script>import '../scripts/load';</script>
