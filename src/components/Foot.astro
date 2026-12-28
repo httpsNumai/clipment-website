@@ -10,6 +10,7 @@ const t = text[lang];
   <a class="logo" href={home(lang)} aria-label="Clipment"><Logo /></a>
   <nav aria-label={t.foot.label}>
     <ul>
+      <li><a href={page(lang, 'patch-notes')}>{t.nav.patches}</a></li>
       <li><a href={page(lang, 'terms')}>{t.foot.terms}</a></li>
       <li><a href={page(lang, 'privacy')}>{t.foot.privacy}</a></li>
       <li><a href={links.support}>{t.foot.support}</a></li>

@@ -7,7 +7,7 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const once = (el: EventTarget, names: string[]) => new Promise<void>((r) => names.forEach((n) => el.addEventListener(n, () => r(), { once: true, passive: true })));
 const end = () => { box?.remove(); delete html.dataset.load; };
 
-/** The game on the first screen has drawn its first picture. */
+/** The keyboard on the first screen has drawn its first picture. */
 function drawn() {
   const demo = document.querySelector<HTMLElement>('[data-demo]');
   return new Promise<void>((r) => {
@@ -28,7 +28,7 @@ async function play(box: HTMLElement) {
   const hurry = once(window, ['pointerdown', 'keydown', 'wheel', 'touchmove']).then(() => { rate = 3; box.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(rate)); });
   const run = (e: Element, frames: Keyframe[], duration: number) => { const a = e.animate(frames, { duration, fill: 'forwards' }); a.playbackRate = rate; return a.finished; };
 
-  // without the game (no WebGL, or a link to a place further down) the page itself is enough
+  // without the keyboard (no WebGL, or a link to a place further down) the page itself is enough
   const ready = Promise.all([document.fonts.ready, Promise.race([drawn(), loaded().then(() => wait(500))])]);
   const since = Number(slash.getAnimations()[0]?.currentTime ?? 0);
   await Promise.race([Promise.all([ready, wait(Math.max(0, 450 - since))]), hurry, wait(5000)]);

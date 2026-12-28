@@ -4,11 +4,11 @@ import Foot from '../components/Foot.astro';
 import Head from '../components/Head.astro';
 import Load from '../components/Load.astro';
 import { links } from '../site';
-import { home, page, text, type Lang } from '../text';
-interface Props { lang: Lang; title: string; description: string; at?: 'home' | 'terms' | 'privacy' | 'lost' }
+import { home, page, text, type Lang, type Page } from '../text';
+interface Props { lang: Lang; title: string; description: string; at?: 'home' | 'lost' | Page }
 const { lang, title, description, at = 'home' } = Astro.props;
 const t = text[lang];
-const path = (l: Lang) => (at === 'terms' || at === 'privacy' ? page(l, at) : home(l));
+const path = (l: Lang) => (at === 'home' || at === 'lost' ? home(l) : page(l, at));
 const full = (p: string) => new URL(p, Astro.site).href;
 const facts = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clipment', description: t.description, url: full(home(lang)), image: full('/social.png'),

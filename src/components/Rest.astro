@@ -6,7 +6,7 @@ const { lang } = Astro.props, t = text[lang];
 ---
 <section class="facts" aria-labelledby="facts-title">
   <h2 id="facts-title">{t.facts.title}</h2>
-  <dl>{t.facts.rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  <dl>{t.facts.rows.map(([a, b], i, all) => <div><dt>{a}</dt><dd>{b}{i === all.length - 1 && <a href={page(lang, 'patch-notes')}>{t.nav.patches}</a>}</dd></div>)}</dl>
 </section>
 <section class="own" aria-labelledby="own-title">
   <h2 id="own-title">{t.own.title}</h2>

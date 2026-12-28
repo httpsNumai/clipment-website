@@ -1,3 +1,0 @@
-// How loud the film is, four values a second, 0 to z. Made from its sound track.
-export const LENGTH = 93;
-export const WAVE = '3555h6h6o844a2111112797bzklfkdlilgmelfnjlemflgojlfnglfnl2122222aszogopqhneqhnfqjponiopohntqhmqpiopsippqhneqgofqhneqhnfqhnoohpponmhpglfplogrgoirlphqgoidnnfkf5kddmddd4jcdnede4ldergqjnfqjoonhmhhbfjkdkfgbfgh67a86e4375532224757dce8opuinkmquhmpziypxiorpioppgnpqjrfringqipppiopph32242222veufvetcmhojnhqmupfhzpejxeohteohzftfxeoiwqngxnpizizjziyh98wf85222113333442336654423231100000';

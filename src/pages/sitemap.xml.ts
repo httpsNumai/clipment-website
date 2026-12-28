@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { home, page, type Lang } from '../text';
 
-const pages = [home, (l: Lang) => page(l, 'terms'), (l: Lang) => page(l, 'privacy')];
+const pages = [home, (l: Lang) => page(l, 'patch-notes'), (l: Lang) => page(l, 'terms'), (l: Lang) => page(l, 'privacy')];
 export const GET: APIRoute = ({ site }) => {
   const at = (p: string) => new URL(p, site).href;
   const one = (p: (l: Lang) => string, l: Lang) =>

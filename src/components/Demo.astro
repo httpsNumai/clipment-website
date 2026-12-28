@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import neon from '../assets/drive.png';
+import tall from '../assets/keys/tall.webp?url';
+import wide from '../assets/keys/wide.webp?url';
 import Get from './Get.astro';
 import Slashes from './Slashes.astro';
 import { text, type Lang } from '../text';
@@ -15,10 +15,14 @@ const t = text[Astro.props.lang], h = t.hero;
       <div class="go"><Get lang={Astro.props.lang} /></div>
     </div>
     <div class="stage" data-stage>
-      <Image src={neon} alt="" widths={[640, 1024, 1600]} sizes="(min-width: 900px) 65vw, 100vw" loading="eager" fetchpriority="high" />
+      <b class="wall" data-wall data-own aria-hidden="true"></b>
+      {/* the same rule as in demo.ts */}
+      <picture>
+        <source media="(max-width: 640px) and (orientation: portrait)" srcset={tall} />
+        <img src={wide} alt="" fetchpriority="high" />
+      </picture>
       <canvas data-picture role="img" aria-label={h.stage}></canvas>
       <span class="flash" data-flash></span>
-      <b class="shout" data-shout data-own aria-hidden="true"></b>
       <div class="tag">
         <p><bdi>{h.game}</bdi><span data-what>{h.drive}</span></p>
         <button type="button" data-pause aria-pressed="false" aria-label={h.pause}>

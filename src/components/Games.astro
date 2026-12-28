@@ -1,25 +1,21 @@
 ---
-import { Image } from 'astro:assets';
-import neon from '../assets/games/neon.png';
-import night from '../assets/games/night.png';
-import orbit from '../assets/games/orbit.png';
-import skyreach from '../assets/games/skyreach.png';
-import voxel from '../assets/games/voxel.png';
+// Every slab is a clip. They lie in the folder of their game, or all in one folder, in the order they were saved.
+import { level } from '../scripts/tape';
 import { text, type Lang } from '../text';
 interface Props { lang: Lang }
 const g = text[Astro.props.lang].games;
-const games = [['Skyreach', skyreach, '12-27 23-40-18'], ['Night Circuit', night, '12-28 00-15-52'], ['Orbit Nine', orbit, '12-28 18-02-31'], ['Voxel Isles', voxel, '12-28 20-26-07'], ['Neon Valley', neon, '12-28 21-49-44']] as const;
+const games = [['Counter-Strike 2', '21-49-44'], ['ELDEN RING', '20-26-07'], ['Fortnite', '18-02-31'], ['Rocket League', '22-15-52'], ['VALORANT', '19-40-18']];
+const saved = [0, 3, 0, 4, 2, 0, 3, 1, 4, 0, 3, 1, 2, 3, 0, 1, 4, 3, 1, 3]; // which game each clip is from
+const clips = saved.map((r, n) => ({ r, n, k: saved.slice(0, n).filter((o) => o === r).length }));
+const bar = (i: number) => { const h = Math.round(6 + 78 * Math.min(1, Math.max(level(1, i / 7 + 3), level(2, i / 14) * 0.7))); return `M${i * 6} ${(100 - h) / 2}h2.6v${h}h-2.6z`; };
+const wave = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='100' viewBox='0 0 600 100'><path fill='#111114' fill-opacity='.4' d='${Array.from({ length: 100 }, (_, i) => bar(i)).join('')}'/></svg>`)}")`;
 ---
 <section class="games" data-sort="each" aria-labelledby="games-title">
-  <p class="path in" dir="ltr">Clipment\Clips</p>
-  <ul>
-    {games.map(([name, src, time], i) => (
-      <li style={`--i:${i}`}>
-        <div class="pic"><Image src={src} alt="" widths={[640, 1100]} sizes="(min-width: 760px) 40vw, 62vw" /></div>
-        <p class="path" dir="ltr"><span>Clipment\</span><b>{name}</b><i> 2026-{time}.mp4</i></p>
-      </li>
-    ))}
-  </ul>
+  <div class="sorted" dir="ltr" style={`--wave:${wave}`}>
+    <ul>{games.map(([name, time], r) => <li style={`--r:${r}`}><b>{name}</b><i> 2026-12-28 {time}.mp4</i></li>)}</ul>
+    <p>Clips</p>
+    <div class="clips" aria-hidden="true">{clips.map(({ r, n, k }) => <i class={`g${r}`} style={`--r:${r};--k:${k};--n:${n};--c:${n % 10};--w:${Math.floor(n / 10)}`}></i>)}</div>
+  </div>
   <div class="text">
     <h2 id="games-title">{g.title}</h2>
     <div class="how">

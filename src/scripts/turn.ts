@@ -1,5 +1,5 @@
 // The other language, without loading the page again: two slashes sweep over the screen and the words behind them have changed.
-// Both pages are built from the same parts, so only words, links and pictures are exchanged. The drive goes on, and saved clips stay.
+// Both pages are built from the same parts, so only words, links and pictures are exchanged. The ball plays on, and saved clips stay.
 // Without this script, or if anything goes wrong, the link simply opens the other page.
 import { calm } from './tape';
 
@@ -36,7 +36,7 @@ function exchange(a: Element, b: Element) {
   if (a.hasAttribute('data-own') || a.nodeName === 'SCRIPT') return;
   const A = [...a.childNodes], B = [...b.childNodes];
   if (A.length === B.length && A.every((n, i) => n.nodeName === B[i].nodeName)) A.forEach((n, i) => { if (n instanceof Element) exchange(n, B[i] as Element); else if (n.nodeValue !== B[i].nodeValue) n.nodeValue = B[i].nodeValue; });
-  else if (a.querySelector('[data-own], canvas, video')) throw new Error('the two pages differ');
+  else if (a.querySelector('[data-own], canvas')) throw new Error('the two pages differ');
   else a.replaceChildren(...B.map((n) => document.importNode(n, true)));
 }
 function change(next: Document, p: string, push: boolean) {

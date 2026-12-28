@@ -15,5 +15,5 @@ const { lang } = Astro.props, c = text[lang].cut;
       <ul>{['10', '50', '100', '500 MB'].map((n) => <li>{n}</li>)}</ul>
     </div>
   </div>
-  <Image src={lang === 'ar' ? arTrim : enTrim} alt={c.alt} widths={[750, 1200, 1920]} sizes="(min-width: 900px) 62vw, 100vw" />
+  <Image src={lang === 'ar' ? arTrim : enTrim} alt={c.alt} widths={[750, 1100, 1440]} sizes="(min-width: 900px) 62vw, 100vw" />
 </section>

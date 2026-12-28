@@ -1,0 +1,26 @@
+---
+// Patch notes. The versions themselves are in patches.ts.
+import Base from './Base.astro';
+import { at, patches } from '../patches';
+import { text, type Lang } from '../text';
+interface Props { lang: Lang }
+const { lang } = Astro.props, p = text[lang].patches;
+const size = (v: string) => (v.endsWith('.0') ? undefined : 'small');
+---
+<Base lang={lang} at="patch-notes" title={`${p.title} | Clipment`} description={p.about}>
+  <div class="patches">
+    <div class="top"><h1>{p.title}</h1><p class="lead">{p.text}</p></div>
+    <nav aria-label={p.versions}>
+      <ul>{patches.map(({ v }) => <li><a class={size(v)} href={`#${at(v)}`}><span>{v}</span></a></li>)}</ul>
+    </nav>
+    {patches.map(({ v, title, list }) => (
+      <article id={at(v)} aria-labelledby={`${at(v)}-t`}>
+        <h2 id={`${at(v)}-t`} class={size(v)}><bdi>{v}</bdi></h2>
+        <div>
+          <h3>{title[lang]}</h3>
+          <ul>{list.map(([kind, en, ar]) => <li><b class={kind}>{p.kinds[kind]}</b><span>{lang === 'ar' ? ar : en}</span></li>)}</ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

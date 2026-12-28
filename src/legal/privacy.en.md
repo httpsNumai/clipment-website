@@ -20,7 +20,7 @@ Clipment sends none of this to anyone.
 ## This website
 
 - This website, clipment.app, sets no cookies, counts no visitors and loads nothing from advertising or tracking companies. Even the fonts come from the website itself.
-- The little driving game on the first page runs in your browser. The clips you save there are never sent anywhere and are gone when you close the page.
+- The keyboard on the first page runs in your browser. What you type on it and the clips you save there are never sent anywhere and are gone when you close the page.
 - The website is delivered by Vercel. As with any website, Vercel sees your IP address, the page you ask for and the name of your browser, and may keep them for a time to deliver the page and to stop attacks. [Vercel's privacy policy](https://vercel.com/legal/privacy-policy) applies.
 - Some links lead to other websites. From there on, their privacy statements apply.
 

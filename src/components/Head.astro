@@ -1,8 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import { links } from '../site';
-import { home, page, text, type Lang } from '../text';
-interface Props { lang: Lang; at: 'home' | 'terms' | 'privacy' | 'lost' }
+import { home, page, text, type Lang, type Page } from '../text';
+interface Props { lang: Lang; at: 'home' | 'lost' | Page }
 const { lang, at } = Astro.props;
 const t = text[lang], other: Lang = lang === 'ar' ? 'en' : 'ar', to = at === 'home' ? '' : home(lang);
 ---
@@ -12,10 +12,10 @@ const t = text[lang], other: Lang = lang === 'ar' ? 'en' : 'ar', to = at === 'ho
     <a href={`${to}#word`}>{t.nav.word}</a>
     <a href={`${to}#sounds`}>{t.nav.sounds}</a>
     <a href={`${to}#cut`}>{t.nav.cut}</a>
-    <a href={`${to}#film`}>{t.nav.film}</a>
+    <a href={page(lang, 'patch-notes')} aria-current={at === 'patch-notes' ? 'page' : undefined}>{t.nav.patches}</a>
     <a href={`${to}#questions`}>{t.nav.questions}</a>
   </nav>
-  <a class="lang" data-swap={at !== 'lost'} lang={other} hreflang={other} href={at === 'terms' || at === 'privacy' ? page(other, at) : home(other)}>{t.other.label}</a>
+  <a class="lang" data-swap={at !== 'lost'} lang={other} hreflang={other} href={at === 'home' || at === 'lost' ? home(other) : page(other, at)}>{t.other.label}</a>
   <a class="key small" href={links.store[lang]}><span>{t.get.now}</span></a>
 </header>
 <script>import '../scripts/turn';</script>
