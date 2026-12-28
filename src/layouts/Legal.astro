@@ -7,7 +7,7 @@ const { lang, at, description } = Astro.props, t = text[lang];
 <Base lang={lang} at={at} title={`${t.foot[at]} | Clipment`} description={description}>
   <article class="legal">
     <h1>{t.foot[at]}</h1>
-    <p>{t.legal.updated}</p>
+    <p>{t.legal[at]}</p>
     <div class="prose"><slot /></div>
   </article>
 </Base>

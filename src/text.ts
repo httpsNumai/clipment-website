@@ -104,7 +104,7 @@ const en = {
     demo: 'The games on this page are made up.',
   },
   lost: { title: 'This page was not recorded.', text: 'There is nothing at this address.', back: 'Go to the start' },
-  legal: { updated: 'Last changed: 27 December 2026' },
+  legal: { terms: 'Last changed: 27 December 2026', privacy: 'Last changed: 28 December 2026' },
 };
 
 const ar: typeof en = {
@@ -209,7 +209,7 @@ const ar: typeof en = {
     demo: 'الألعاب في هذه الصفحة من خيالنا.',
   },
   lost: { title: 'هذه الصفحة ما تسجّلت.', text: 'ما فيه شي في هذا العنوان.', back: 'ارجع للبداية' },
-  legal: { updated: 'آخر تعديل: 27 ديسمبر 2026' },
+  legal: { terms: 'آخر تعديل: 27 ديسمبر 2026', privacy: 'آخر تعديل: 28 ديسمبر 2026' },
 };
 
 export const text = { en, ar };
