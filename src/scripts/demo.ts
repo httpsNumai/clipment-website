@@ -76,7 +76,7 @@ function step() {
   sounds[i + 3] = level(3, s) * 0.7;
   sounds[i + 4] = Math.max(level(4, s) * 0.68, after(0.15, 0.9));
 }
-for (let i = 0; i < 20 * RATE && (i < 13 * RATE || !ball.still); i++) step(); // the tape is not empty when somebody comes
+for (let i = 0; i < 20 * RATE && (i < 13 * RATE || auto || !ball.still); i++) step(); // the tape is not empty when somebody comes
 
 // ---------- the tape
 function drawTape() {
@@ -210,7 +210,7 @@ pause.addEventListener('click', () => { setPause(!paused); if (mode === 'watch')
 // The loading screen (load.ts) uses the same ball. Until it lands here, nothing moves.
 let away = 'load' in document.documentElement.dataset;
 document.addEventListener('clipment:where', (e) => { if (!picture) return; const r = stage.getBoundingClientRect(), [x, y, s] = picture.spot(ball.row); (e as CustomEvent).detail.ball = [r.left + x, r.top + y, s]; });
-document.addEventListener('clipment:land', () => { if (!away) return; away = false; if (paused) return; root.dataset.landed = ''; setTimeout(() => { delete root.dataset.landed; }, 700); lastLetter = ball.steps; ball.land(); });
+document.addEventListener('clipment:land', () => { if (!away) return; away = false; if (paused) return; root.dataset.landed = ''; setTimeout(() => { delete root.dataset.landed; }, 700); lastLetter = ball.steps; next = Math.max(next, ball.steps + RATE * 2.1); ball.land(); }); // the word stays a moment, and the next one is a word of its own
 
 // ---------- drawing
 const upright = matchMedia('(max-width: 640px) and (orientation: portrait)'); // the same rule as in Demo.astro
