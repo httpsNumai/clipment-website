@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { STORE_LIVE, links } from '../site';
+import { links } from '../site';
 import { home, page, text, type Lang } from '../text';
 interface Props { lang: Lang; at: 'home' | 'terms' | 'privacy' | 'lost' }
 const { lang, at } = Astro.props;
@@ -9,12 +9,13 @@ const t = text[lang], other: Lang = lang === 'ar' ? 'en' : 'ar', to = at === 'ho
 <header class="head">
   <a class="logo" href={home(lang)} aria-label="Clipment"><Logo /></a>
   <nav aria-label={t.nav.label}>
+    <a href={`${to}#word`}>{t.nav.word}</a>
     <a href={`${to}#sounds`}>{t.nav.sounds}</a>
     <a href={`${to}#cut`}>{t.nav.cut}</a>
     <a href={`${to}#film`}>{t.nav.film}</a>
     <a href={`${to}#questions`}>{t.nav.questions}</a>
   </nav>
   <a class="lang" data-swap={at !== 'lost'} lang={other} hreflang={other} href={at === 'terms' || at === 'privacy' ? page(other, at) : home(other)}>{t.other.label}</a>
-  {STORE_LIVE && <a class="key dark small" href={links.store}><span>{t.get.short}</span></a>}
+  <a class="key small" href={links.store[lang]}><span>{t.get.now}</span></a>
 </header>
 <script>import '../scripts/turn';</script>

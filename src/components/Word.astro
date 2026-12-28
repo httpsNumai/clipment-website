@@ -1,0 +1,23 @@
+---
+// Saying a word saves a clip too. The word here is only shown: this page never uses the microphone.
+import { text, type Lang } from '../text';
+import { SAYINGS } from '../scripts/sayings';
+interface Props { lang: Lang }
+const { lang } = Astro.props, w = text[lang].word, first = SAYINGS.find((s) => s.lang === lang)!;
+const dir = (l: string) => (l === 'ar' ? 'rtl' : 'ltr');
+---
+<section id="word" class="speak" data-word data-text={JSON.stringify({ saved: w.saved, said: w.said })} aria-labelledby="word-title">
+  <div class="top">
+    <h2 id="word-title"><span>{w.title} </span><b data-said data-own lang={first.lang} dir={dir(first.lang)}>{first.text}</b></h2>
+    <div class="how">
+      <p class="lead">{w.text}</p>
+      <div class="picks" role="group" aria-label={w.pick}>
+        {SAYINGS.map((s) => <button class="key dark" type="button" data-tell lang={s.lang} dir={dir(s.lang)}><span>{s.text}</span></button>)}
+      </div>
+      <p class="note">{w.note}</p>
+    </div>
+  </div>
+  <canvas role="img" aria-label={w.tape}></canvas>
+  <p class="unseen" aria-live="polite" data-heard data-own></p>
+</section>
+<script>import '../scripts/word';</script>

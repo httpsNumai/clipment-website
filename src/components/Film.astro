@@ -12,7 +12,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
   <div class="text"><h2 id="film-title">{f.title}</h2><p>{f.note}</p></div>
   <div class="player" role="group" aria-label={f.label} data-film data-text={JSON.stringify(f.say)}>
     <div class="reel">
-      <video preload="none" playsinline aria-label={f.label} src="/video/clipment-film-60.mp4"></video>
+      <video preload="none" playsinline aria-label={f.label} src="/video/clipment-film-store.mp4"></video>
       <Image src={poster} alt="" widths={[750, 1200, 1920]} sizes="100vw" />
       <button class="start" type="button" aria-label={f.play}><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1.5 18 10 4 18.5z"></path></svg></span></button>
       <p class="fault" role="status"><span>{f.fault}</span></p>

@@ -28,7 +28,7 @@ As far as the law allows, Numai Alyamani is not liable for damage that comes fro
 
 ## Where to get it
 
-As soon as Clipment is out, this website says where to get it. Take it only from there. We cannot vouch for copies from other places.
+Get Clipment from the Microsoft Store. The buttons on this website lead there. We cannot vouch for copies that somebody else passes on.
 
 ## Names and other websites
 

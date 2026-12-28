@@ -7,7 +7,7 @@ This policy is for Clipment, a screen recorder for Windows made by Numai Alyaman
 | The picture of your display, or of the one window you choose | To make your clips and recordings | The last seconds or minutes are kept in memory, or in a temporary file if you choose the drive, and are constantly overwritten. They become a video file only when you save a clip or start a recording |
 | Your microphone, and the sound of games, chat apps, music apps and browsers | To record them, each on a track of its own. This can include your voice and the voices of people you talk to | Same as the picture |
 | Your microphone, to hear the word you taught it, if you turn this on | To save a clip when you say it | Clipment listens on this PC only, while instant replay is on, and keeps none of what it hears for this. Of the times you said the word while teaching it, it keeps only numbers that describe how it sounds, in its data folder. A new word replaces them |
-| The names of running programs and of the games installed on this PC | To put each clip in the folder of its game and to find the sounds | Used while Clipment runs. Names can appear in your settings, in folder names and in the log |
+| The names of running programs and of the games installed on this PC | To sort your clips by game and to find the sounds | Used while Clipment runs. Names can appear in your settings, in folder names and in the log |
 | Your settings, a log and crash reports | To remember your choices and to find faults | In Clipment's data folder on this PC. The button *Settings > App > Open folder* shows it |
 
 Clipment sends none of this to anyone.

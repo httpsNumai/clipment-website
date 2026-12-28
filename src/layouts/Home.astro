@@ -7,12 +7,14 @@ import Games from '../components/Games.astro';
 import Rest from '../components/Rest.astro';
 import Sounds from '../components/Sounds.astro';
 import Turn from '../components/Turn.astro';
+import Word from '../components/Word.astro';
 import { text, type Lang } from '../text';
 interface Props { lang: Lang }
 const { lang } = Astro.props, t = text[lang];
 ---
 <Base lang={lang} title={t.title} description={t.description}>
   <Demo lang={lang} />
+  <Word lang={lang} />
   <Sounds lang={lang} />
   <Cut lang={lang} />
   <Games lang={lang} />

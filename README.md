@@ -21,19 +21,19 @@ npm run preview  # shows what is in dist/
 |---|---|
 | Every word on the first page, in both languages | `src/text.ts` |
 | Terms of use and privacy policy | `src/legal/` (one Markdown file for each language) |
-| Links, and the switch to the Microsoft Store | `src/site.ts` |
+| Links, also the one to the Microsoft Store | `src/site.ts` |
 | Colors, sizes and layout | `src/styles/global.css` |
-| The game, the tape, the mixer and the change of language | `src/scripts/` |
+| The game, the tape, the word, the mixer and the change of language | `src/scripts/` |
 | Screenshots and pictures | `src/assets/` |
 | The film, fonts and icons | `public/` |
 | The player of the film | `src/components/Film.astro`, `src/scripts/film.ts` |
 | The loading screen | `src/components/Load.astro`, `src/scripts/load.ts`, and `src/scripts/load-gate.js`, which decides when it is shown |
 
-**The site says "Coming soon.." and offers no download.** When Clipment is in the Microsoft Store, set `STORE_LIVE` to `true` in `src/site.ts`: the download buttons appear, and they lead to the Store.
+**"Install now" leads to the Microsoft Store.** The site offers no file of its own. The page names the version that is in the Store (`facts` in `src/text.ts`): change it when a new version is there.
 
 **When you change the terms or the privacy policy:** change both languages, and the date in `src/text.ts` (`legal.updated`).
 
-**When you change the film:** give the file a new name, because browsers keep the old one for a week. Its player also needs the new length and sound curve (`src/scripts/film-wave.ts`) and the sheet of small pictures, one for every 1.5 seconds (`public/video/clipment-film-sheet.webp`).
+**When you change the film:** give the file a new name, because browsers keep the old one for a week. Its player also needs the new length and sound curve (`src/scripts/film-wave.ts`) and the sheet of small pictures, one for every 1.5 seconds (`public/video/clipment-film-store.webp`).
 
 ## Publishing
 

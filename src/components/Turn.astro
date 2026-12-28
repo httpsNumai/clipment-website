@@ -11,7 +11,7 @@ const sizes = '(min-width: 1500px) 1500px, 100vw';
   <div class="text">
     <h2 id="turn-title">{t.title}</h2>
     <p class="lead">{t.text}</p>
-    <div class="picks" role="group" aria-label={t.pick}>
+    <div class="choose" role="group" aria-label={t.pick}>
       <button type="button" data-to="en" lang="en" aria-pressed={String(lang === 'en') as 'true' | 'false'}>English</button>
       <button type="button" data-to="ar" lang="ar" aria-pressed={String(lang === 'ar') as 'true' | 'false'}>العربية</button>
     </div>

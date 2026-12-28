@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Foot from '../components/Foot.astro';
 import Head from '../components/Head.astro';
 import Load from '../components/Load.astro';
+import { links } from '../site';
 import { home, page, text, type Lang } from '../text';
 interface Props { lang: Lang; title: string; description: string; at?: 'home' | 'terms' | 'privacy' | 'lost' }
 const { lang, title, description, at = 'home' } = Astro.props;
@@ -11,7 +12,7 @@ const path = (l: Lang) => (at === 'terms' || at === 'privacy' ? page(l, at) : ho
 const full = (p: string) => new URL(p, Astro.site).href;
 const facts = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Clipment', description: t.description, url: full(home(lang)), image: full('/social.png'),
-  operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'MultimediaApplication', inLanguage: ['en', 'ar'],
+  operatingSystem: 'Windows 10, Windows 11', applicationCategory: 'MultimediaApplication', inLanguage: ['en', 'ar'], downloadUrl: links.store.en,
   author: { '@type': 'Person', name: t.foot.owner, ...(lang === 'ar' ? { alternateName: text.en.foot.owner } : {}) },
 };
 ---
@@ -36,7 +37,7 @@ const facts = {
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href={lang === 'ar' ? '/fonts/alexandria-800.woff2' : '/fonts/space-grotesk-700.woff2'} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={lang === 'ar' ? '/fonts/alexandria-800.woff2' : '/fonts/space-grotesk-700-es.woff2'} />
     <link rel="preload" as="font" type="font/woff2" crossorigin href={lang === 'ar' ? '/fonts/alexandria-400.woff2' : '/fonts/space-grotesk-400.woff2'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Clipment" />
